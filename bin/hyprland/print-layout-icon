@@ -2,9 +2,19 @@
 
 LAYOUT="$(hyprctl -j activeworkspace | jq -r '.tiledLayout')"
 
+monocle_icon() {
+	_opened_windows="$(hyprctl -j clients | jq "[.[] | select(.workspace.id == $(hyprctl -j activeworkspace | jq -r '.id'))] | length")"
+
+	if [ "$_opened_windows" -ge 2 ]; then
+		ICON="[$_opened_windows]"
+	else
+		ICON="[M]"
+	fi
+}
+
 case "$LAYOUT" in
 master) ICON="[]=" ;;
-monocle) ICON="[M]" ;;
+monocle) monocle_icon ;;
 scrolling) ICON="|=|" ;;
 esac
 

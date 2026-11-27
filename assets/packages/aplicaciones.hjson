@@ -1,5 +1,6 @@
 {
   "librewolf": ["chaotic-aur/librewolf"],
+  "ai": ["chaotic-aur/claude-desktop"],
   "general": [
     "gnome-clocks",
     "handbrake",
@@ -27,10 +28,15 @@
     "vlc-plugin-x265"
   ],
   "zathura": ["tesseract-data-spa", "zathura", "zathura-cb", "libmupdf", "zathura-pdf-poppler"],
-  "efectos_audio": ["easyeffects", "lsp-plugins-vst3"],
+  "efectos_audio": ["easyeffects", "lsp-plugins-vst3", "lsp-plugins-lv2"],
   "neovim": ["neovim", "hunspell-en_us", "hunspell-es_es", "python-pynvim", "tree-sitter-cli"],
   "mozilla": ["chaotic-aur/arkenfox-user.js-git", "ca-certificates", "ca-certificates-mozilla"],
-  "music-players": ["python-pypresence", "tauon-music-box", "aur/plattenalbum"],
+  "music-players": [
+    "python-pypresence",
+    "tauon-music-box",
+    "aur/plattenalbum",
+    "aur/spotify-adblock-git"
+  ],
   "no-foss": ["discord", "telegram-desktop"],
   "oficina": ["libreoffice-fresh", "libreoffice-fresh-es"],
   "lf": ["imagemagick", "inkscape", "lf", "rsync", "trash-cli"]

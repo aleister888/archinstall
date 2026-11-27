@@ -3,10 +3,12 @@
   "diagrams": ["drawio-desktop", "extra/python-graphviz"],
   "docs": ["mkdocs"],
   "general": [
+    "chaotic-aur/gpt4all-chat-git",
     "android-tools",
     "bash-language-server",
     "docker",
     "extra-cmake-modules",
+    "extra/colordiff",
     "extra/github-cli",
     "extra/libgit2",
     "extra/perf",
@@ -20,7 +22,6 @@
     "smartmontools",
     "time",
     "tpm2-tools",
-    "extra/colordiff",
     "yarn"
   ],
   "forensics": [

@@ -2,6 +2,7 @@
 # shellcheck disable=SC1091
 
 # Script para instalar/desinstalar xyscan
+# https://rhig.physics.yale.edu/~ullrich/software/xyscan/
 
 source "$HOME/.dotfiles/assets/shell/shell-utils"
 

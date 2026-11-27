@@ -1,25 +1,49 @@
-#!/bin/bash
+#!/bin/bash -x
 # shellcheck disable=SC1091,SC2034
 
 source "$HOME/.dotfiles/assets/shell/shell-utils"
 
-[ "$(pgrep screenshot | wc -l)" -ge 3 ] && exit 1
+EXTENSION="png" # Algunas apps solo pueden usar el portapapeles si la imagen es png
+SCREENSHOTS_DIR="$HOME/Imágenes/Screenshots"
 
-# Alungas aplicaciones solo pueden pegar del portapapeles si la imagen es png
-EXTENSION="png"
+SOUND="/usr/share/sounds/freedesktop/stereo/camera-shutter.oga"
+
+TMP_DIR=$(get_tmp_dir screenshots)
+TMP_FILE="$TMP_DIR/screenshot.$EXTENSION"
+
 FILENAME="$(date +"%Y-%m-%d_%H-%M-%S").$EXTENSION"
 SCREENSHOTS_DIR="$HOME/Imágenes/Screenshots"
 FILEPATH=${FILEPATH:-$SCREENSHOTS_DIR/$FILENAME}
-SOUND="/usr/share/sounds/freedesktop/stereo/camera-shutter.oga"
-TMP_DIR=$(get_tmp_dir screenshots)
-TMP="$TMP_DIR/screenshot.$EXTENSION"
-MSG="Captura de Pantalla"
-NOTIFY_TIMEOUT=1400
+
+NOTIFICATION_TITLE="Captura de pantalla"
+NOTIFICATION_TIMEOUT=2000
 
 mkdir -p "$SCREENSHOTS_DIR"
 
+animations_enabled=$(hyprctl getoption animations:enabled | awk 'NR==1 {print $2}')
+
+set_animations() {
+	hyprctl eval "hl.config({ animations = { enabled = $1 } })" >/dev/null
+}
+
+restore_animations() {
+	[ "$animations_enabled" = "1" ] && set_animations true
+}
+
+cleanup() {
+	rm -f "$TMP_DIR/screenshot.$EXTENSION"
+	restore_animations
+}
+
+# BUG: hyprshot no funciona si hay alguna ventana abierta en un espacio especial
+can_use_hyprshot() {
+	! hyprctl clients -j | jq -e 'any(.[]; .workspace.name | startswith("special:"))' >/dev/null
+}
+
+trap cleanup EXIT
+
 throw_error() {
-	setsid -f notify-send -e -i system-error "$MSG" "Error al capturar" -t $NOTIFY_TIMEOUT
+	setsid -f notify-send -e -i system-error "$NOTIFICATION_TITLE" "$1" -t $NOTIFICATION_TIMEOUT
 	exit 1
 }
 
@@ -27,31 +51,37 @@ capture() {
 	AREA=$1
 	MODE=$2
 
-	local animations_enabled
-	animations_enabled=$(hyprctl getoption animations:enabled | awk 'NR==1 {print $2}')
+	set_animations false
 
-	hyprctl eval 'hl.config({ animations = { enabled = false } })'
+	case "$AREA" in
+	all) grim -t "$EXTENSION" "$TMP_DIR/screenshot.$EXTENSION" ;;
+	selection) grim -t "$EXTENSION" -g "$(slurp)" "$TMP_DIR/screenshot.$EXTENSION" ;;
+	window) {
+		can_use_hyprshot || throw_error "Hyprshot no funciona si hay ventanas en algún espacio especial"
+		hyprshot -s -m window --output-folder "$TMP_DIR" --filename "screenshot.$EXTENSION"
+	} ;;
+	esac
 
-	if [ "$AREA" = "all" ]; then
-		grim -t "$EXTENSION" "$TMP" || throw_error
-	else
-		grim -t "$EXTENSION" -g "$(slurp)" "$TMP" || throw_error
-	fi
+	[ -s "$TMP_DIR/screenshot.$EXTENSION" ] || throw_error "Error al realizar la captura de pantalla"
 
-	if [ -s "$TMP" ]; then
-		if [ "$MODE" = "clipboard" ]; then
-			wl-copy <"$TMP"
-			[ "$QUIET" ] || setsid -f notify-send -e -i "$TMP" "$MSG" "Copiada al Portapapeles" -t $NOTIFY_TIMEOUT
-		else
-			mv "$TMP" "$FILEPATH"
-			[ "$QUIET" ] || setsid -f notify-send -e -i "$FILEPATH" "$MSG" "$FILENAME" -t $NOTIFY_TIMEOUT
-		fi
-		#setsid -f pw-play "$SOUND"
-	else
-		throw_error
-	fi
+	local image_path
+	local notification_msg
 
-	$animations_enabled && hyprctl eval 'hl.config({ animations = { enabled = true } })'
+	case "$MODE" in
+	clipboard) {
+		wl-copy <"$TMP_DIR/screenshot.$EXTENSION"
+		image_path="$TMP_DIR/screenshot.$EXTENSION"
+		notification_msg="Copiada al Portapapeles"
+	} ;;
+	disk) {
+		mv "$TMP_DIR/screenshot.$EXTENSION" "$FILEPATH"
+		image_path="$FILEPATH"
+		notification_msg="$FILENAME"
+	} ;;
+	esac
+
+	setsid -f pw-play "$SOUND"
+	[ "$QUIET" ] || notify-send -e -i "$image_path" "$NOTIFICATION_TITLE" "$notification_msg" -t $NOTIFICATION_TIMEOUT
 }
 
 [ "$2" = "-q" ] && QUIET=true
@@ -59,7 +89,10 @@ capture() {
 case "$1" in
 all_clip) capture all clipboard ;;
 selection_clip) capture selection clipboard ;;
+window_clip) capture window clipboard ;;
+
 all_save) capture all disk ;;
 selection_save) capture selection disk ;;
+window_save) capture window disk ;;
 *) echo "Uso: $0 {all_clip|selection_clip|all_save|selection_save}" && exit 1 ;;
 esac

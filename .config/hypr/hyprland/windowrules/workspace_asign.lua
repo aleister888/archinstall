@@ -4,7 +4,27 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	match = { class = "^(de.wagnermartin.Plattenalbum)$" },
+	workspace = "1",
+})
+
+hl.window_rule({
+	match = { class = "^(Spotify)$" },
+	workspace = "1",
+})
+
+hl.window_rule({
+	match = { class = "^(com.anthropic.Claude)$" },
+	workspace = "2",
+})
+
+hl.window_rule({
 	match = { class = "^(Picard)$" },
+	workspace = "7",
+})
+
+hl.window_rule({
+	match = { class = "Waydroid" },
 	workspace = "7",
 })
 

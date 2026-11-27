@@ -74,6 +74,10 @@ hl.window_rule({
 	match = { class = "^(heroic)$" },
 	workspace = "10",
 })
+hl.window_rule({
+	match = { class = "net.lutris.Lutris" },
+	workspace = "10",
+})
 
 -- Battle.net (Lutris)
 hl.window_rule({
@@ -89,6 +93,15 @@ hl.window_rule({
 	match = {
 		class = "steam_app_default",
 		title = "(Instalar Battle.net)|(Installation de Battle.net)",
+	},
+	workspace = "10",
+	border_size = 0,
+	no_shadow = true,
+})
+hl.window_rule({
+	match = {
+		class = "steam_app_default",
+		title = "Battle.net"
 	},
 	workspace = "10",
 	border_size = 0,

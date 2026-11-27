@@ -115,7 +115,8 @@ hl.bind(config.mod .. " + F", hl.dsp.exec_cmd("$TERMINAL $SCRATCH_OPTS $TERMTITL
 hl.bind(config.mod .. " + F3", hl.dsp.exec_cmd("$TERMINAL $REGULAR_OPTS $TERMEXEC lf"))
 hl.bind(config.mod .. " + SHIFT + F3", hl.dsp.exec_cmd(" ~/.dotfiles/bin/hyprland/open-mounts-folder"))
 hl.bind(config.mod .. " + F2", hl.dsp.exec_cmd("uwsm app -- librewolf"))
-hl.bind(config.mod .. " + F4", hl.dsp.exec_cmd("uwsm app -- tauon"))
+hl.bind(config.mod .. " + F4", hl.dsp.exec_cmd("uwsm app -- plattenalbum"))
+hl.bind(config.mod .. " + SHIFT + F4", hl.dsp.exec_cmd("env LD_PRELOAD=/usr/lib/spotify-adblock.so spotify --uri=%U"))
 
 -- Control multimedia
 hl.bind(config.mod .. " + Z", hl.dsp.exec_cmd("music-control previous"))
@@ -156,16 +157,22 @@ hl.bind("SHIFT + XF86MonBrightnessUp", hl.dsp.dpms({ action = "on" }))
 hl.bind("SHIFT + XF86MonBrightnessDown", hl.dsp.dpms({ action = "off" }))
 
 -- Capturas de pantalla
-hl.bind("Print", hl.dsp.exec_cmd("screenshot all_clip"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("screenshot selection_clip"))
-hl.bind(config.mod .. " + O", hl.dsp.exec_cmd("screenshot all_clip"))
-hl.bind(config.mod .. " + SHIFT + O", hl.dsp.exec_cmd("screenshot selection_clip"))
-hl.bind(config.mod .. " + CONTROL + O", hl.dsp.exec_cmd("screenshot all_save"))
-hl.bind(config.mod .. " + SHIFT + CONTROL + O", hl.dsp.exec_cmd("screenshot selection_save"))
-
--- Apps like pavucontrol in a custom special workout make hyprshot crash
-hl.bind(config.mod .. " + SHIFT + I", hl.dsp.exec_cmd("pkill pavucontrol; hyprshot --clipboard-only -m window"))
-hl.bind(config.mod .. " + SHIFT + CONTROL + I", hl.dsp.exec_cmd("hyprshot -m window"))
+local screenshots = {
+	{ key = "Print",                                action = "all_clip" },
+	{ key = "SHIFT + Print",                        action = "selection_clip" },
+	{ key = config.mod .. " + O",                   action = "all_clip" },
+	{ key = config.mod .. " + SHIFT + O",           action = "selection_clip" },
+	{ key = config.mod .. " + CONTROL + O",         action = "all_save" },
+	{ key = config.mod .. " + SHIFT + CONTROL + O", action = "selection_save" },
+	{ key = config.mod .. " + SHIFT + I",           action = "window_clip" },
+	{ key = config.mod .. " + SHIFT + CONTROL + I", action = "window_save" },
+}
+for _, screenshot in ipairs(screenshots) do
+	hl.bind(
+		screenshot.key,
+		hl.dsp.exec_cmd("screenshot " .. screenshot.action)
+	)
+end
 
 -- Workspaces
 hl.bind(config.mod .. " + 1", hl.dsp.focus({ workspace = 1 }))

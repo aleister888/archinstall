@@ -38,7 +38,7 @@ if ! which glyrc >/dev/null 2>&1; then
 		sed -i 's|curl/multi\.h|curl/curl.h|' lib/core.c
 
 		cmake -DCMAKE_INSTALL_PREFIX=/usr . -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -Wno-dev
-		make  && sudo make install
+		make && sudo make install
 	)
 fi
 

@@ -141,9 +141,12 @@ convert() {
 }
 
 btrfs_balance_root() {
-	_disk_usage_perc=${1:-90}
+	# Valor conservador para evitar reescribir chunks
+	# grandes innecesariamente en discos NVME
+	_disk_usage_perc=${1:-50}
+	_log_options_info="-dusage=$_disk_usage_perc, -musage=$_disk_usage_perc"
 
-	log "comenzando balanceo btrfs en /" INFO
+	log "comenzando balanceo btrfs en / [$_log_options_info]" INFO
 
 	sudo setsid -f btrfs balance start \
 		-dusage="$_disk_usage_perc" -musage="$_disk_usage_perc" /
@@ -153,7 +156,7 @@ btrfs_balance_root() {
 		sleep 5
 	done
 
-	log "balanceo btrfs en / terminado" INFO
+	log "balanceo btrfs en / terminado [$_log_options_info]" INFO
 }
 
 #-------------------------------------------------------------------------------
@@ -211,11 +214,12 @@ desencapsular() {
 
 push() {
 	HYPRLAND_WORSKACE="$(hyprctl -j activewindow | jq -r '.workspace.name')" 2>/dev/null
+	HYPRLAND_LAYOUT="$(hyprctl -j activeworkspace | jq -r '.tiledLayout')"
 	# shellcheck disable=SC2086
 	if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
 		git add .
 		DIFF_LC="$(git diff --cached 2>/dev/null | wc -l)"
-		[ "$HYPRLAND_WORSKACE" != "special:scratch" ] && [ "$DIFF_LC" -ge "1" ] &&
+		[ "$HYPRLAND_WORSKACE" != "special:scratch" ] && [ "$DIFF_LC" -ge "1" ] && [ "$HYPRLAND_LAYOUT" != "monocle" ] &&
 			eval $TERMINAL $REGULAR_OPTS $TERMEXEC $TERMHOLD \
 				"sh -c \"git diff --cached\""
 		git commit

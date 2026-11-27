@@ -1,3 +1,12 @@
+-- History
+hl.window_rule({
+	match = {
+		class = "^(librewolf)",
+		title = "^(Catálogo)$",
+	},
+	tag = "+3/4",
+})
+
 -- About
 hl.window_rule({
 	match = {
