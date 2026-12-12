@@ -53,8 +53,12 @@ esac
 NEXT=${LEVELS_ARRAY[$INDEX]}
 
 echo "$NEXT" | sudo /usr/bin/tee "$BRIGHT_DEV/brightness" >/dev/null
-pw-play "$SOUND" &
+#pw-play "$SOUND" &
 
 PERC=$(((INDEX + 1) * 100 / LEVELS))
 $HIDE_NOTIFICATIONS &
-notify-send -e "Brillo: $PERC%" -t 500 --hint=INT:value:$PERC &
+swayosd-client \
+	--custom-progress "$(awk "BEGIN {printf \"%.2f\", $PERC / 100}")" \
+	--custom-icon brightness \
+	--custom-progress-text "Brightness"
+#notify-send -e "Brillo: $PERC%" -t 500 --hint=INT:value:$PERC &

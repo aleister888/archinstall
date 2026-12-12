@@ -118,6 +118,7 @@ get_days_since_last_update() {
 export -f get_days_since_last_update
 
 DAYS_SINCE_LAST_UPDATE=$(get_days_since_last_update)
+SHOULD_RUN_HYPRPM=false
 
 if [ $DAYS_SINCE_LAST_UPDATE -ge $UPDATE_INTERVAL_DAYS ] && $CONNECTED; then
 	sudo /usr/bin/pacman -Sy
@@ -129,7 +130,7 @@ if [ $DAYS_SINCE_LAST_UPDATE -ge $UPDATE_INTERVAL_DAYS ] && $CONNECTED; then
 
 		if /usr/bin/sudo pacman -Syu; then
 			if echo "$PKGS_TO_UPDATE" | grep -q hyprland; then
-				hyprpm update
+				SHOULD_RUN_HYPRPM=true
 			fi
 
 			is_chroot || "$HOME"/.dotfiles/updater/nix-conf
@@ -141,6 +142,7 @@ if [ -n "$PKGS_TO_INSTALL" ] && $CONNECTED; then
 	print_msg "Instalando nuevos paquetes..."
 
 	yay -Sy --noconfirm --needed --asexplicit $PKGS_TO_INSTALL
+	$SHOULD_RUN_HYPRPM && hyprpm update
 fi
 
 # shellcheck disable=SC2046

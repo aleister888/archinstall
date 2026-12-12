@@ -26,14 +26,15 @@ if ! which $ATOMIC_PARSLEY >/dev/null 2>&1; then
 	exit 1
 fi
 
-PATCH_COMMIT="5425c57b7d5716b91553fdf65ec117eda45ae025"
+GLYRC_PATCH_COMMIT="48694a5b6dda0fa88c4ca11dea7712d68b2c93a"
 
+# shellcheck disable=SC2164
 if ! which glyrc >/dev/null 2>&1; then
 	(
 		cd /tmp
 		git clone https://github.com/sahib/glyr.git
-		tar xfv glyr.tar
 		cd glyr
+		git checkout --detach "$GLYRC_PATCH_COMMIT"
 
 		sed -i 's|curl/multi\.h|curl/curl.h|' lib/core.c
 

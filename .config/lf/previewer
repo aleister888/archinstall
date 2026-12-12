@@ -7,10 +7,10 @@ source "$HOME/.dotfiles/assets/shell/shell-utils-sh"
 
 LF_CACHE_DIR="$(ensure_dir "${XDG_CACHE_HOME:-$HOME/.cache}/lf")"
 
-W="$2"
-H="$3"
-Y="$5"
-X="$4"
+_w="$2"
+_h="$3"
+_y="$5"
+_x="$4"
 
 # WARN: El script genera una imagen de preview para lf e imprime un texto con
 #       información sobre el archivo. Queremos que el script también sirva para
@@ -27,7 +27,7 @@ linebreaks() {
 	HEIGHT=$(mediainfo "$PREVIEW" | grep -oP "Height[ ]*: \K.[0-9 ]*" | tr -d ' ')
 	WIDTH=$(mediainfo "$PREVIEW" | grep -oP "Width[ ]*: \K.[0-9 ]*" | tr -d ' ')
 	RATIO=$(echo "scale=3; $WIDTH / $HEIGHT " | bc)
-	COUNT=$(echo "(${X}/4) / $RATIO + 2" | bc)
+	COUNT=$(echo "(${_x}/4) / $RATIO + 2" | bc)
 
 	for ((i = 0; i < COUNT; i++)); do
 		echo
@@ -41,7 +41,7 @@ display() {
 	if ! called_from_lf; then
 		echo "$1"
 	elif ! is_ssh && [ -n "$WAYLAND_DISPLAY" ]; then
-		kitten icat --stdin no --transfer-mode memory --place "${W}x${H}@${X}x${Y}" "$1" </dev/null >/dev/tty
+		kitten icat --stdin no --transfer-mode memory --place "${_w}x${_h}@${_x}x${_y}" "$1" </dev/null >/dev/tty
 	else
 		echo "SSH/TTY preview unsupported"
 		return 1
@@ -213,7 +213,7 @@ text/troff) called_from_lf &&
 	7z l "$1" ;;
 
 */json*) called_from_lf &&
-	bat -fp --terminal-width "$((4 - 2))" -l JSON "$1" ;;
+	bat -fp --terminal-width "$((_w - 2))" -l JSON "$1" ;;
 
 */pgp-encrypted) called_from_lf &&
 	gpg --list-packets "$1" ;;
@@ -244,7 +244,7 @@ text/plain)
 	case "${1##*.}" in
 	# Para archivos de texto plano nos fijamos en la extensión
 	hjson) bat -fp -l JSON <<<"$(hjson -j "$1")" ;;
-	*) bat -fp --terminal-width "$((4 - 2))" -f "$1" ;;
+	*) bat -fp --terminal-width "$((_w - 2))" -f "$1" ;;
 	esac
 	;;
 
@@ -255,7 +255,7 @@ text/* | */xml | */x-shellscript | */x-xcursor | */x-theme | */x-desktop | \
 
 	case "$(file --dereference --brief --mime-type -- "$1")" in
 	*/pgp-keys) gpg --list-packets "$1" ;;
-	*/*) bat -fp --terminal-width "$((4 - 2))" -f "$1" ;;
+	*/*) bat -fp --terminal-width "$((_w - 2))" -f "$1" ;;
 	esac
 	;;
 

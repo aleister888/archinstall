@@ -16,6 +16,7 @@ case "$LAYOUT" in
 master) ICON="[]=" ;;
 monocle) monocle_icon ;;
 scrolling) ICON="|=|" ;;
+dwindle) ICON='[\\\\]' ;;
 esac
 
 echo "$ICON"

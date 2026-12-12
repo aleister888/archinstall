@@ -83,10 +83,12 @@
     "jdk-openjdk",
     "jdk17-openjdk",
     "jdk21-openjdk",
+    "jdk25-openjdk",
     "maven",
     "openjdk-src",
     "openjdk17-src",
-    "openjdk21-src"
+    "openjdk21-src",
+    "openjdk25-src"
   ],
   "xephyr": [
     "xorg-server-xephyr",

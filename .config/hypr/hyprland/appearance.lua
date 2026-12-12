@@ -11,13 +11,13 @@ hl.config({
 		border_size = config.border_size,
 		resize_on_border = false,
 		["col.active_border"] = "rgba(B8BB26FF)",
-		["col.inactive_border"] = "rgba(1D2021FF)",
+		["col.inactive_border"] = "rgba(1d2021FF)",
 
 		layout = "master",
 	},
 
 	decoration = {
-		--rounding = config.rounding,
+		rounding = config.rounding,
 
 		shadow = {
 			enabled = true,

@@ -1,12 +1,30 @@
-#!/bin/bash
+#!/bin/bash -x
 # shellcheck disable=SC1091
 
 # Script para configurar los servicios del sistema y de usuario (systemd)
 # - Invocado por /update.sh
 
-source "$HOME/.dotfiles/assets/shell/shell-utils"
+if [[ $EUID -eq 0 ]]; then
+	_user_name="$(getent passwd 1000 | cut -d: -f1)"
+	_user_home="$(getent passwd 1000 | cut -d: -f6)"
 
-[ "$(id -u)" -eq 0 ] && exit 1
+	if [[ -z "$_user_name" ]]; then
+		echo "No existe ningún usuario con UID 1000" >&2
+		exit 1
+	fi
+
+	if ! runuser -u "$_user_name" -- /bin/sh -c "
+		. \"$_user_home/.dotfiles/assets/shell/shell-utils-sh\"
+		log 'El script no debe ejecutarse como root'
+	"; then
+		echo "No se pudo ejecutar como $_user_name" >&2
+		exit 1
+	fi
+
+	exit 1
+fi
+
+source "$HOME/.dotfiles/assets/shell/shell-utils"
 
 # Activar servicio
 service_add() {
@@ -26,6 +44,8 @@ user_service_add() {
 SERVICES=(
 	"NetworkManager"
 	"acpid"
+	"systemd-oomd"
+	"bluetooth-fix"
 	"chronyd"
 	"cronie"
 	"cups"
@@ -36,11 +56,11 @@ SERVICES=(
 	"lactd"
 	"nix-daemon"
 	"power-profiles-daemon"
+	"scheduler-service"
+	"swayosd-libinput-backend"
 	"syslog-ng@default.service"
 	"systemd-resolved"
 	"trackpad-fix"
-	"bluetooth-fix"
-	"scheduler-service"
 )
 
 USER_SERVICES=(

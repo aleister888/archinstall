@@ -31,8 +31,10 @@ if plugins_enabled() then
 	no_bar({ workspace = config.scratch_workspace })
 	no_bar({ class = "^((W|w)aydroid.*)$" })
 	no_bar({ class = "^(hyprpolkitagent)$" })
-	no_bar({ class = "^(Minecraft.*)$" })
-	no_bar({ class = ".*Obsidian.*" })
+	no_bar({ initial_class = "^(Minecraft.*)$" })
+	--no_bar({ class = ".*Obsidian.*" })
+	no_bar({ class = "monochromedesktop" })
+	no_bar({ class = "^(yabridge-host.exe.so)$" })
 	no_bar({
 		class = "steam_app_default",
 		title = "Diablo III",

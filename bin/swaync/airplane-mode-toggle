@@ -1,0 +1,13 @@
+#!/bin/sh
+
+if rfkill --json | jq -e '
+    [.rfkilldevices[]]
+    | length > 0 and all(.[]; .soft == "bloqueado")
+' >/dev/null; then
+	rfkill unblock all
+else
+	rfkill block all
+fi
+
+swaync-client --close-panel
+"$HOME"/.dotfiles/bin/hyprland/show-airplane-mode-osd

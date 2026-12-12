@@ -1,0 +1,10 @@
+#!/bin/sh
+
+if rfkill --json | jq -e '
+    [.rfkilldevices[] | select(.type != "master")]
+    | length > 0 and all(.[]; .soft == "bloqueado")
+' >/dev/null; then
+	swayosd-client --custom-icon airplane-mode-symbolic --custom-message "Modo avión activado"
+else
+	swayosd-client --custom-icon airplane-mode-off --custom-message "Modo avión desactivado"
+fi

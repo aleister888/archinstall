@@ -229,11 +229,12 @@ push() {
 	fi
 }
 
-toggle_hyprland_plugins() {
+hyprland_plugins_toggle() {
 	# shellcheck disable=SC3043
 	local MARKER_FILE="$REPO_DIR/.hyprland_plugins_enabled"
 
 	if [ -f "$MARKER_FILE" ]; then
+		hyprpm update
 		hyprpm disable hyprbars
 		hyprpm disable hyprfocus
 

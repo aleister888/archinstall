@@ -4,7 +4,15 @@
   "height": 0, // Dejamos que el tamaño de los módulos sea el que mande
   "margin": "0 0 0 0",
   "modules-left": ["hyprland/workspaces", "custom/layout-icon", "custom/music-metadata"],
-  "modules-center": ["clock", "custom/presentation-mode-icon", "privacy"],
+  "modules-center": [
+    "custom/dnd-icon",
+    "clock",
+    "custom/presentation-mode-icon",
+    "custom/airplane-mode-icon",
+    "custom/microphone-mute-icon",
+    "custom/power-mode-icon",
+    "privacy"
+  ],
   "modules-right": [
     "custom/battery-info",
     "custom/disk-info",
@@ -34,11 +42,32 @@
     "exec": "music-metadata -d",
     "on-click": "music-control play-pause"
   },
+  "custom/dnd-icon": {
+    "tooltip": false,
+    "interval": 0.2,
+    "exec": "~/.dotfiles/bin/waybar/dnd-icon",
+    "on-click": "swaync-client --dnd-off"
+  },
   "clock": {
     "tooltip": false,
     "interval": 1,
     "format": "{:%I:%M:%S · %d/%m/%Y}",
     "on-click": "swaync-client -t"
+  },
+  "custom/airplane-mode-icon": {
+    "tooltip": false,
+    "interval": 0.2,
+    "exec": "~/.dotfiles/bin/waybar/airplane-mode-icon"
+  },
+  "custom/microphone-mute-icon": {
+    "tooltip": false,
+    "interval": 0.2,
+    "exec": "~/.dotfiles/bin/waybar/microphone-mute-icon"
+  },
+  "custom/power-mode-icon": {
+    "tooltip": false,
+    "interval": 0.2,
+    "exec": "~/.dotfiles/bin/waybar/power-mode-icon"
   },
   "custom/presentation-mode-icon": {
     "tooltip": false,
@@ -72,8 +101,8 @@
       "default": ["", ""]
     },
     "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-    "on-scroll-up": "volinc 5",
-    "on-scroll-down": "volinc -5"
+    "on-scroll-up": "volinc -n 1",
+    "on-scroll-down": "volinc -n -1"
   },
   "custom/blue-filter": {
     "tooltip": false,
@@ -85,6 +114,7 @@
     "icon-size": 24,
     "spacing": 2,
     "icons": {
+      "discord_status_icon_1": "discord-tray",
       "discord": "discord-tray",
       "easyeffects": "google-music-manager-panel",
       "qBittorrent": "qbittorrent-tray",

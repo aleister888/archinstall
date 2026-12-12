@@ -1,0 +1,10 @@
+#!/bin/sh
+
+if rfkill --json | jq -e '
+    [.rfkilldevices[] | select(.type != "master")]
+    | length > 0 and all(.[]; .soft == "bloqueado")
+' >/dev/null; then
+	echo true
+else
+	echo false
+fi

@@ -1,0 +1,30 @@
+#!/bin/sh
+
+swaync-client -cp
+
+set_power_saver() {
+	powerprofilesctl set power-saver
+	swayosd-client \
+		--custom-icon power-profile-power-saver-symbolic \
+		--custom-message "Modo ahorro"
+}
+
+set_balanced() {
+	powerprofilesctl set balanced
+	swayosd-client \
+		--custom-icon power-profile-balanced-symbolic \
+		--custom-message "Modo balanceado"
+}
+
+set_performance() {
+	powerprofilesctl set performance
+	swayosd-client \
+		--custom-icon power-profile-performance-symbolic \
+		--custom-message "Modo rendimiento"
+}
+
+case "$(powerprofilesctl get)" in
+"power-saver") set_balanced ;;
+"balanced") set_performance ;;
+"performance") set_power_saver ;;
+esac

@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+
+# Inspección de indicadores StatusNotifierItem para Waybar
+
+WATCHER="org.kde.StatusNotifierWatcher"
+OBJECT="/StatusNotifierWatcher"
+INTERFACE="org.kde.StatusNotifierWatcher"
+ITEM_INTERFACE="org.kde.StatusNotifierItem"
+
+WIDTH=22
+
+command -v busctl >/dev/null || {
+	echo "Error: busctl no está instalado."
+	exit 1
+}
+
+items=$(busctl --user get-property \
+	"$WATCHER" "$OBJECT" "$INTERFACE" \
+	RegisteredStatusNotifierItems 2>/dev/null) || {
+	echo "Error: no se pudo consultar StatusNotifierWatcher."
+	exit 1
+}
+
+mapfile -t registered < <(
+	grep -o '"[^"]*"' <<<"$items" | tr -d '"'
+)
+
+if ((${#registered[@]} == 0)); then
+	echo "No hay indicadores registrados."
+	exit 0
+fi
+
+get_property() {
+	local service="$1"
+	local path="$2"
+	local property="$3"
+
+	busctl --user get-property \
+		"$service" "$path" "$ITEM_INTERFACE" "$property" \
+		2>/dev/null
+}
+
+extract_string() {
+	local value="$1"
+
+	if [[ "$value" =~ ^s[[:space:]]\"(.*)\"$ ]]; then
+		printf '%s' "${BASH_REMATCH[1]}"
+	elif [[ "$value" =~ ^s[[:space:]](.+)$ ]]; then
+		printf '%s' "${BASH_REMATCH[1]}"
+	else
+		printf '%s' "-"
+	fi
+}
+
+# Imprime etiqueta + valor alineados, mostrando "-" si el valor está vacío
+field() {
+	local label="$1"
+	local value="$2"
+
+	[[ -z "$value" ]] && value="-"
+
+	printf '%-*s %s\n' "$WIDTH" "$label" "$value"
+}
+
+for item in "${registered[@]}"; do
+
+	service="${item%%/*}"
+	path="/${item#*/}"
+
+	# Identificación
+	id=$(extract_string "$(get_property "$service" "$path" Id)")
+	title=$(extract_string "$(get_property "$service" "$path" Title)")
+	category=$(extract_string "$(get_property "$service" "$path" Category)")
+	status=$(extract_string "$(get_property "$service" "$path" Status)")
+
+	# Iconos
+	icon=$(extract_string "$(get_property "$service" "$path" IconName)")
+	attention=$(extract_string "$(get_property "$service" "$path" AttentionIconName)")
+	overlay=$(extract_string "$(get_property "$service" "$path" OverlayIconName)")
+	theme=$(extract_string "$(get_property "$service" "$path" IconThemePath)")
+
+	# Pixmaps
+	pixmap=$(get_property "$service" "$path" IconPixmap)
+	attention_pixmap=$(get_property "$service" "$path" AttentionIconPixmap)
+
+	echo
+	echo "=================================================="
+	echo "Servicio:          $service"
+	echo "Ruta:              $path"
+	echo "=================================================="
+
+	# Etiquetas sin acentos para que %-Ns cuadre en bytes
+	field "ID:" "$id"
+	field "Titulo:" "$title"
+	field "Categoria:" "$category"
+	field "Estado:" "$status"
+	echo
+	echo "ICONOS"
+	field "IconName:" "$icon"
+	field "AttentionIconName:" "$attention"
+	field "OverlayIconName:" "$overlay"
+	field "IconThemePath:" "$theme"
+
+	echo
+	echo "PIXMAPS"
+
+	if [[ -n "$pixmap" ]]; then
+		field "IconPixmap:" \
+			"$(sed -E 's/^a\(iiay\) //' <<<"$pixmap" | cut -c1-100)"
+	else
+		field "IconPixmap:" "No disponible"
+	fi
+
+	if [[ -n "$attention_pixmap" ]]; then
+		field "AttentionPixmap:" \
+			"$(sed -E 's/^a\(iiay\) //' <<<"$attention_pixmap" | cut -c1-100)"
+	fi
+
+	# Sugerencia para Waybar
+	echo
+	echo "POSIBLE CLAVE PARA WAYBAR:"
+
+	if [[ "$icon" != "-" && -n "$icon" ]]; then
+		echo "  $icon"
+	elif [[ "$id" != "-" && -n "$id" ]]; then
+		printf '  %s %s\n' "$id" "(IconName vacio)"
+	else
+		echo "  Sin identificador de icono"
+	fi
+
+	echo
+done

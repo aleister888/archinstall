@@ -54,9 +54,13 @@ menu menuitem:hover {
 #workspaces,
 #custom-layout-icon,
 #custom-music-metadata,
+#custom-dnd-icon,
 #clock,
 #privacy,
 #custom-presentation-mode-icon,
+#custom-airplane-mode-icon,
+#custom-microphone-mute-icon,
+#custom-power-mode-icon,
 #custom-battery-info,
 #custom-disk-info,
 #pulseaudio,
@@ -101,12 +105,38 @@ menu menuitem:hover {
   font-weight: 500;
 }
 
+#custom-dnd-icon,
+#custom-airplane-mode-icon,
+#custom-power-mode-icon,
+#custom-microphone-mute-icon,
 #custom-presentation-mode-icon {
   padding: 4px 0px;
   margin: 0px 4px 0px 4px;
-  font-size: 24px;
   color: @overlay0;
   font-weight: bold;
+}
+
+#custom-dnd-icon {
+  font-size: 18px;
+}
+
+#custom-microphone-mute-icon {
+  font-size: 20px;
+}
+
+#custom-airplane-mode-icon {
+  font-size: 18px;
+}
+
+#custom-power-mode-icon {
+  font-size: 20px;
+  padding: 0px 0px 0px 2px;
+  font-weight: normal;
+}
+
+#custom-presentation-mode-icon {
+  font-size: 20px;
+  padding: 2px 4px 0px 0px;
 }
 
 #privacy-item {

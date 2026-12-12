@@ -4,5 +4,5 @@
 . "$HOME/.dotfiles/assets/shell/shell-utils-sh"
 
 if ! pgrep -f -x --quiet hypridle; then
-	echo "󰑊"
+	echo "󰐯"
 fi

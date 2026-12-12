@@ -292,6 +292,12 @@ sh -c "
 	git pull
 "
 
+cat <<EOF >"$HOME/.config/useralias"
+#!/bin/sh
+#Añade aquí tus alias para que no generen conflictos con el repositorio
+EOF
+chmod +x "$HOME/.config/useralias"
+
 git config --global init.defaultBranch main
 
 touch "$HOME/.system_not_initialized"

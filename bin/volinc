@@ -25,7 +25,21 @@ VOL=$(($(pamixer --get-volume) + VOLINC))
 
 pactl set-sink-volume @DEFAULT_SINK@ "${VOL}%"
 
+ICON="audio-volume-high-symbolic"
+
+if [ "$VOL" -eq 0 ] || [ "$(pamixer --get-mute)" = "true" ]; then
+	ICON="audio-volume-muted-symbolic"
+elif [ "$VOL" -le 33 ]; then
+	ICON="audio-volume-low-symbolic"
+elif [ "$VOL" -le 66 ]; then
+	ICON="audio-volume-medium-symbolic"
+fi
+
 if [ "$NOTIFY" = true ]; then
-	$HIDE_NOTIFICATIONS &
-	notify-send -e "Volumen: $VOL%" -t 850 --hint=INT:value:$VOL &
+	swayosd-client \
+		--custom-icon "$ICON" \
+		--custom-progress "$(awk "BEGIN {printf \"%.2f\", $VOL / $VOL_LIMIT}")" \
+		--custom-progress-text "${VOL}%"
+	#$HIDE_NOTIFICATIONS &
+	#notify-send -e "Volumen: $VOL%" -t 850 --hint=INT:value:$VOL &
 fi

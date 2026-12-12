@@ -7,6 +7,8 @@ if pgrep -f --quiet hypridle; then
 	swaync-client -dn
 	pkill hypridle
 	pkill hypridle
+	swayosd-client --custom-icon system-lock-screen --custom-message "Modo presentación activado"
 else
+	swayosd-client --custom-message "Modo presentación desactivado"
 	hypridle
 fi

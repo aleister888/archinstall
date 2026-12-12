@@ -23,7 +23,7 @@
 window {
   border: 3px;
   border-color: @bg3;
-  border-radius: 16px;
+  border-radius: 4px;
 
   location: center;
   width: 700px;
@@ -37,7 +37,7 @@ mainbox {
 
 inputbar {
   background-color: @bg1;
-  border-radius: 12px;
+  border-radius: 4px;
 
   padding: 6px 12px 8px 12px;
 
@@ -71,7 +71,7 @@ listview {
 element {
   padding: 8px;
   spacing: 8px;
-  border-radius: 12px;
+  border-radius: 4px;
 }
 
 element normal active {

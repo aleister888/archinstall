@@ -5,6 +5,7 @@ assistant6
 avahi-discover
 blueman-manager
 bssh
+btop
 bvnc
 cmake-gui
 designer
@@ -17,7 +18,6 @@ hdspconf
 hdspmixer
 hp-uiscan
 htop
-btop
 hwmixvolume
 ipython
 jconsole-java-openjdk
@@ -43,6 +43,7 @@ qv4l2
 qvidcap
 rofi
 rofi-theme-selector
+spotify
 stoken-gui
 uuctl
 winetricks

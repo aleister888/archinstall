@@ -1,4 +1,5 @@
 {
+  "ai": ["extra/opencode", "extra/opencode-desktop"],
   "db": ["dbeaver"],
   "diagrams": ["drawio-desktop", "extra/python-graphviz"],
   "docs": ["mkdocs"],

@@ -21,6 +21,11 @@ hl.window_rule({
 	},
 })
 
+hl.workspace_rule({ workspace = "1", layout = "monocle" })
+hl.workspace_rule({ workspace = "2", layout = "monocle" })
+hl.workspace_rule({ workspace = "3", layout = "monocle" })
+hl.workspace_rule({ workspace = "12", layout = "monocle" })
+
 require("hyprland.windowrules.size_tags")
 require("hyprland.windowrules.workspace_asign")
 require("hyprland.windowrules.tag_asign")
@@ -52,7 +57,7 @@ hl.layer_rule({
 -- Scratchpads
 hl.window_rule({
 	match = { class = "pcmanfm" },
-	tag = "+1/2",
+	tag = "+3/4",
 })
 
 -- Scratchpads
@@ -249,21 +254,30 @@ hl.window_rule({
 	tag = "+1/2",
 })
 
---hl.window_rule({
---	match = { class = "^(REAPER)$" },
---	workspace = "7",
---	no_initial_focus = true,
---})
---hl.window_rule({
---	name = "yabridge",
---	match = { class = "^(yabridge-host.exe.so)$" },
---	rounding = 0,
---	border_size = 0,
---	no_blur = true,
---	no_shadow = true,
---	no_anim = true,
---	no_initial_focus = true,
---})
+hl.window_rule({
+	match = { class = "^(REAPER)$" },
+	workspace = "14",
+})
+hl.window_rule({
+	match = {
+		class = "^(REAPER)$",
+		initial_title = "REAPER v[0-9].[0-9]* - EVALUATION LICENSE"
+	},
+	no_initial_focus = true,
+	fullscreen_state = "0",
+	tile = true,
+})
+hl.window_rule({
+	name = "yabridge",
+	match = { class = "^(yabridge-host.exe.so)$" },
+	rounding = 0,
+	border_size = 0,
+	no_blur = true,
+	no_shadow = true,
+	no_anim = true,
+	no_initial_focus = true,
+	tile = false,
+})
 
 hl.window_rule({
 	match = { class = "^(LRCGET)$" },

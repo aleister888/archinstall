@@ -140,12 +140,12 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("volinc -n +5"))
 hl.bind(config.mod .. " + N", hl.dsp.exec_cmd("volinc -n -5"))
 hl.bind(config.mod .. " + M", hl.dsp.exec_cmd("volinc -n +5"))
 
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle"))
-hl.bind(config.mod .. " + CONTROL + N", hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle"))
-hl.bind(config.mod .. " + CONTROL + M", hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle"))
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle; volinc -n 0"))
+hl.bind(config.mod .. " + CONTROL + N", hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle; volinc -n 0"))
+hl.bind(config.mod .. " + CONTROL + M", hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle; volinc -n 0"))
 
-hl.bind(config.mod .. " + SHIFT + N", hl.dsp.exec_cmd("pactl set-sink-volume @DEFAULT_SINK@ 40%"))
-hl.bind(config.mod .. " + SHIFT + M", hl.dsp.exec_cmd("pactl set-sink-volume @DEFAULT_SINK@ 60%"))
+hl.bind(config.mod .. " + SHIFT + N", hl.dsp.exec_cmd("pactl set-sink-volume @DEFAULT_SINK@ 40%; volinc -n 0"))
+hl.bind(config.mod .. " + SHIFT + M", hl.dsp.exec_cmd("pactl set-sink-volume @DEFAULT_SINK@ 60%; volinc -n 0"))
 
 hl.bind(config.mod .. " + SHIFT + A", hl.dsp.exec_cmd("~/.dotfiles/bin/virtualmic/virtualmic-select"))
 hl.bind(config.mod .. " + A", hl.dsp.exec_cmd("~/.dotfiles/bin/hyprland/audio_panel-toggle"))
@@ -155,6 +155,25 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightchange dec"))
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightchange inc"))
 hl.bind("SHIFT + XF86MonBrightnessUp", hl.dsp.dpms({ action = "on" }))
 hl.bind("SHIFT + XF86MonBrightnessDown", hl.dsp.dpms({ action = "off" }))
+hl.bind(
+	"XF86_RFKill",
+	hl.dsp.exec_cmd("~/.dotfiles/bin/hyprland/show-airplane-mode-osd")
+)
+
+hl.bind(
+	"XF86AudioMicMute",
+	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle; swayosd-client --input-volume 0")
+)
+
+hl.bind(
+	"XF86Display",
+	hl.dsp.exec_cmd("~/.dotfiles/bin/swaync/presentation-toggle")
+)
+
+hl.bind(
+	"XF86Launch8",
+	hl.dsp.exec_cmd("~/.dotfiles/bin/cycle-power-modes")
+)
 
 -- Capturas de pantalla
 local screenshots = {

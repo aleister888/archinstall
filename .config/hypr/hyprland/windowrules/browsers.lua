@@ -45,22 +45,21 @@ hl.window_rule({
 })
 
 -- Privacy
-hl.window_rule({
-	name = "whatsapp_firefox",
-	match = {
-		class = "^(firefox)$",
-		title = "^(.*WhatsApp — Mozilla Firefox)$",
-	},
-	no_screen_share = true,
-})
-hl.window_rule({
-	name = "whatsapp_librewolf",
-	match = {
-		class = "^(librewolf)$",
-		title = "^(.*WhatsApp — LibreWolf)$",
-	},
-	no_screen_share = true,
-})
+local browsers = {
+	{ class = "firefox" },
+	{ class = "chromium" },
+	{ class = "librewolf" },
+}
+
+for _, b in ipairs(browsers) do
+	hl.window_rule({
+		match = {
+			class = "^(" .. b.class .. ")$",
+			title = "^(.*WhatsApp.*)$",
+		},
+		no_screen_share = true,
+	})
+end
 
 -- Unsync fullscreen state
 hl.window_rule({

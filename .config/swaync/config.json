@@ -25,7 +25,7 @@
   "hide-on-action": false,
   "text-empty": "Sin Notificaciones",
   "script-fail-notify": true,
-  "widgets": ["buttons-grid", "title", "dnd", "notifications", "mpris"],
+  "widgets": ["buttons-grid", "title", "dnd", "notifications"],
   "widget-config": {
     "notifications": {
       "vexpand": true
@@ -58,24 +58,25 @@
           "update-command": "~/.dotfiles/bin/swaync/wifi-update"
         },
         {
-          "label": "󰍭",
-          "update-command": "~/.dotfiles/bin/swaync/mic-mute-status",
-          "command": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
-          "type": "toggle"
-        },
-        {
           "label": "󰐯",
           "type": "toggle",
           "command": "~/.dotfiles/bin/swaync/presentation-toggle",
           "update-command": "bash -c 'pgrep hypridle >/dev/null && echo false || echo true'"
         },
         {
-          "label": "󰓅",
-          "command": "~/.dotfiles/bin/swaync/select-power-profile"
+          "label": "󰡴",
+          "command": "~/.dotfiles/bin/cycle-power-modes"
         },
         {
           "label": "",
           "command": "sh -c 'swaync-client -cp & pkexec systemctl soft-reboot'"
+        },
+        {
+          "label": "",
+          "type": "toggle",
+          "command": "~/.dotfiles/bin/swaync/airplane-mode-toggle",
+          "update-command": "~/.dotfiles/bin/swaync/airplane-mode-enabled",
+          "label-command": "~/.dotfiles/bin/swaync/airplane-enabled"
         }
       ]
     }
