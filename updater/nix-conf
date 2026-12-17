@@ -7,7 +7,10 @@
 source "$HOME/.dotfiles/assets/shell/shell-utils"
 
 [ "$(id -u)" -eq 0 ] && exit 1
-check_connection || exit 1
+if ! check_connection; then
+	log "No se pudo establecer una conexión" INFO
+	exit 0
+fi
 
 export NIXPKGS_ALLOW_UNFREE=1
 export NIXPKGS_ALLOW_INSECURE=1

@@ -39,6 +39,10 @@ if plugins_enabled() then
 		class = "steam_app_default",
 		title = "Diablo III",
 	})
+	no_bar({
+		title = "^(Configurar ZapZap)$",
+		class = "^(com.rtosta.zapzap)$",
+	})
 
 	hl.config({
 		plugin = {

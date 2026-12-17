@@ -481,3 +481,18 @@ hl.window_rule({
 	match = { class = "^(input-remapper-gtk)$" },
 	size = { "(monitor_w*0.66)", "(monitor_h*0.75)" },
 })
+
+-- ZapZap (Mirar también plugins.lua)
+hl.window_rule({
+	name = "zap_zap_first_launch",
+	match = {
+		title = "^(Configurar ZapZap)$",
+		class = "^(com.rtosta.zapzap)$",
+	},
+	float = true,
+	center = true,
+	border_size = 0,
+	rounding = 0,
+	no_blur = true,
+	no_shadow = true,
+})

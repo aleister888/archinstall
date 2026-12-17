@@ -5,10 +5,10 @@
 
 # Aquí se establece la prioridad de los reproductores:
 PRIORITY=(
-	"$BROWSER"
+	"spotify"
 	"de.wagnermartin.Plattenalbum"
 	"tauon"
-	"spotify"
+	"$BROWSER"
 )
 
 # Lista de dominios permitidos para el navegador

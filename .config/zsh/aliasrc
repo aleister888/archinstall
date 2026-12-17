@@ -144,6 +144,14 @@ btrfs_balance_root() {
 	# Valor conservador para evitar reescribir chunks
 	# grandes innecesariamente en discos NVME
 	_disk_usage_perc=${1:-50}
+
+	case "$_disk_usage_perc" in
+	'' | *[!0-9]*)
+		log "El parámetro '$_disk_usage_perc' no es un número válido" ERROR
+		return 1
+		;;
+	esac
+
 	_log_options_info="-dusage=$_disk_usage_perc, -musage=$_disk_usage_perc"
 
 	log "comenzando balanceo btrfs en / [$_log_options_info]" INFO

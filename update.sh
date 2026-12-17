@@ -132,11 +132,11 @@ if [ $DAYS_SINCE_LAST_UPDATE -ge $UPDATE_INTERVAL_DAYS ] && $CONNECTED; then
 			if echo "$PKGS_TO_UPDATE" | grep -q hyprland; then
 				SHOULD_RUN_HYPRPM=true
 			fi
-
-			is_chroot || "$HOME"/.dotfiles/updater/nix-conf
 		fi
 	fi
 fi
+
+is_chroot || "$HOME"/.dotfiles/updater/nix-conf
 
 if [ -n "$PKGS_TO_INSTALL" ] && $CONNECTED; then
 	print_msg "Instalando nuevos paquetes..."

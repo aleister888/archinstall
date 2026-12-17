@@ -59,26 +59,6 @@ cat <<-EOF >~/.config/okularrc
 	ColorScheme=KritaDarkOrange
 EOF
 
-# REAPER
-#-------------------------------------------------------------------------------
-
-# Fix for: https://github.com/Supreeeme/xwayland-satellite/issues/306
-
-REAPER_LOCAL_DESKTOP="$HOME/.local/share/applications/cockos-reaper.desktop"
-REAPER_DESKTOP="/usr/share/applications/cockos-reaper.desktop"
-REAPER_WRAPPER="\"$HOME/.local/bin/utils/xephyr-wrapper /usr/lib/REAPER/reaper\""
-
-if [ -x /usr/bin/reaper ]; then
-	ensure_dir "$(dirname "$REAPER_LOCAL_DESKTOP")" >/dev/null
-	rm -f "$REAPER_LOCAL_DESKTOP"
-	cp "$REAPER_DESKTOP" "$REAPER_LOCAL_DESKTOP"
-	sed -i "s|/usr/lib/REAPER/reaper|$REAPER_WRAPPER|" "$REAPER_LOCAL_DESKTOP"
-else
-	rm -f "$REAPER_LOCAL_DESKTOP"
-fi
-
-#-------------------------------------------------------------------------------
-
 # Desactivar el altavoz del PC
 echo "blacklist pcspkr" | sudo /usr/bin/tee /etc/modprobe.d/nobeep.conf >/dev/null
 

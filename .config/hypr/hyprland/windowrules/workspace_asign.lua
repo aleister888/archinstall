@@ -14,7 +14,7 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	match = { class = "^(com.anthropic.Claude)$" },
+	match = { class = "^(com.rtosta.zapzap)$" },
 	workspace = "2",
 })
 
@@ -89,6 +89,11 @@ hl.window_rule({
 hl.window_rule({
 	match = { class = "^(net.querz.mcaselector.ui.Window)$" },
 	workspace = "9",
+})
+
+hl.window_rule({
+	match = { class = "^(ai.opencode.desktop)$" },
+	workspace = "11",
 })
 
 hl.window_rule({

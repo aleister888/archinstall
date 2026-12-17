@@ -5,6 +5,7 @@
     "lib32-vulkan-intel",
     "libva-intel-driver",
     "intel-media-driver",
+    "libva",
     "vulkan-intel"
   ],
   "amd": ["mesa", "lib32-mesa", "vulkan-radeon", "lib32-vulkan-radeon"],
