@@ -32,12 +32,7 @@
   "efectos_audio": ["easyeffects", "lsp-plugins-vst3", "lsp-plugins-lv2"],
   "neovim": ["neovim", "hunspell-en_us", "hunspell-es_es", "python-pynvim", "tree-sitter-cli"],
   "mozilla": ["chaotic-aur/arkenfox-user.js-git", "ca-certificates", "ca-certificates-mozilla"],
-  "music-players": [
-    "python-pypresence",
-    "tauon-music-box",
-    "aur/plattenalbum",
-    "aur/spotify-adblock-git"
-  ],
+  "music-players": ["python-pypresence", "tauon-music-box", "aur/spotify-adblock-git"],
   "no-foss": ["discord", "telegram-desktop"],
   "oficina": ["libreoffice-fresh", "libreoffice-fresh-es"],
   "lf": ["imagemagick", "inkscape", "lf", "rsync", "trash-cli"]

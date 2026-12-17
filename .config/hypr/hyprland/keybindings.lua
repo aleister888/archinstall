@@ -115,7 +115,7 @@ hl.bind(config.mod .. " + F", hl.dsp.exec_cmd("$TERMINAL $SCRATCH_OPTS $TERMTITL
 hl.bind(config.mod .. " + F3", hl.dsp.exec_cmd("$TERMINAL $REGULAR_OPTS $TERMEXEC lf"))
 hl.bind(config.mod .. " + SHIFT + F3", hl.dsp.exec_cmd(" ~/.dotfiles/bin/hyprland/open-mounts-folder"))
 hl.bind(config.mod .. " + F2", hl.dsp.exec_cmd("uwsm app -- librewolf"))
-hl.bind(config.mod .. " + F4", hl.dsp.exec_cmd("uwsm app -- plattenalbum"))
+hl.bind(config.mod .. " + F4", hl.dsp.exec_cmd("uwsm app -- tauon"))
 hl.bind(config.mod .. " + SHIFT + F4", hl.dsp.exec_cmd("env LD_PRELOAD=/usr/lib/spotify-adblock.so spotify --uri=%U"))
 
 -- Control multimedia
